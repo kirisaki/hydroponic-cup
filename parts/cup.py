@@ -50,12 +50,18 @@ def side():
                         (0, TAPER),
                     ], align=Align.MIN)
             revolve(sk.sketch)
-        with BuildPart() as hole:
+        with BuildPart() as holes:
             with Locations((0, 0, START)):
                 with PolarLocations(radius=HOLE / 2 - T - TAPER, count=30):
-                    Box(TAPER + 40, GAP, HEIGHT - 5, align=(Align.CENTER, Align.MIN, Align.MIN))
+                    Box(TAPER + 40, GAP, HEIGHT / 3 - T, align=(Align.CENTER, Align.MIN, Align.MIN))
+            with Locations((0, 0, START + HEIGHT / 3 + T)):
+                with PolarLocations(radius=HOLE / 2 - T - TAPER, count=30):
+                    Box(TAPER + 40, GAP, HEIGHT / 3 - T, align=(Align.CENTER, Align.MIN, Align.MIN))
+            with Locations((0, 0, START + HEIGHT * 2 / 3 + T * 2)):
+                with PolarLocations(radius=HOLE / 2 - T - TAPER, count=30):
+                    Box(TAPER + 40, GAP, HEIGHT / 3 - T, align=(Align.CENTER, Align.MIN, Align.MIN))
         add(solid.part)
-        add(hole.part, mode=Mode.SUBTRACT)
+        add(holes.part, mode=Mode.SUBTRACT)
     return side.part
 
 def bottom():
